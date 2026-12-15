@@ -47,3 +47,34 @@ def normalize_text(df: pd.DataFrame) -> pd.DataFrame:
     print("Text normalization completed")
 
     return df
+
+def validate_transactions(df: pd.DataFrame) -> pd.DataFrame:
+    df = df.copy()
+
+    before = len(df)
+
+    # Keep positive quantities
+    df = df[df["Quantity"] > 0]
+
+    # Keep positive prices
+    df = df[df["UnitPrice"] > 0]
+
+    # Exclude cancelled transactions
+    df = df[
+        ~df["InvoiceNo"].astype("string")
+        .str.startswith("C", na=False)
+    ]
+
+    # Remove rows with missing essential information
+    df = df.dropna(
+        subset=["InvoiceNo", "CustomerID", "InvoiceDate"]
+    )
+
+    after = len(df)
+
+    print(f"Excluded {before - after} transactions")
+    print(f"Remaining valid sales transactions: {after}")
+
+    return df
+
+
