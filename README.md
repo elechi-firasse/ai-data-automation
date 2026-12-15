@@ -27,10 +27,10 @@ Download the dataset and place it in `data/raw/online_retail.xlsx`.
 
 ## Development Roadmap
 
-- [ ] Project setup and dependency management
-- [ ] Exploratory data analysis
-- [ ] Excel and CSV processing
-- [ ] Data cleaning and validation
+- [x] Project setup and dependency management
+- [x] Exploratory data analysis
+- [x] Excel and CSV processing
+- [x] Data cleaning and validation
 - [ ] REST API integration
 - [ ] JSON processing
 - [ ] AI-powered product categorization
