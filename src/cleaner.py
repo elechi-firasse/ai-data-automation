@@ -102,4 +102,13 @@ def add_calculated_columns(df: pd.DataFrame) -> pd.DataFrame:
 
     return df
 
+def clean_data(df: pd.DataFrame) -> pd.DataFrame:
+    df = df.copy()
 
+    df = remove_duplicates(df)
+    df = handle_missing_values(df)
+    df = normalize_text(df)
+    df = validate_transactions(df)
+    df = add_calculated_columns(df)
+
+    return df

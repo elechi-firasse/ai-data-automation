@@ -1,11 +1,14 @@
 import pandas as pd
-from src import cleaner
+from src.cleaner import clean_data
 
-df = pd.read_excel("data/raw/Online Retail.xlsx")
+df = pd.read_excel("data/raw/online_retail.xlsx")
 
-df = cleaner.remove_duplicates(df)
-df = cleaner.handle_missing_values(df)
-df = cleaner.normalize_text(df)
+cleaned_df = clean_data(df)
 
+print(cleaned_df.head())
+print(cleaned_df.shape)
 
-df.to_csv("data/processed/online_retail.csv", index=False)
+cleaned_df.to_csv(
+    "data/processed/cleaned_retail.csv",
+    index=False
+)
