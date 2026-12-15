@@ -29,3 +29,21 @@ def handle_missing_values(df: pd.DataFrame) -> pd.DataFrame:
     print(df.isnull().sum())
 
     return df
+
+def normalize_text(df: pd.DataFrame) -> pd.DataFrame:
+    df = df.copy()
+
+    columns = ["Description", "Country"]
+
+    for column in columns:
+        df[column] = (
+            df[column]
+            .astype("string")
+            .str.strip()
+            .str.replace(r"\s+", " ", regex=True)
+            .str.lower()
+        )
+
+    print("Text normalization completed")
+
+    return df

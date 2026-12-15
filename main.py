@@ -1,10 +1,11 @@
 import pandas as pd
-from src.cleaner import remove_duplicates, handle_missing_values
+from src import cleaner
 
 df = pd.read_excel("data/raw/Online Retail.xlsx")
 
-df = remove_duplicates(df)
-df = handle_missing_values(df)
+df = cleaner.remove_duplicates(df)
+df = cleaner.handle_missing_values(df)
+df = cleaner.normalize_text(df)
 
 
 df.to_csv("data/processed/online_retail.csv", index=False)
