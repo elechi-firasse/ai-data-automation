@@ -77,4 +77,29 @@ def validate_transactions(df: pd.DataFrame) -> pd.DataFrame:
 
     return df
 
+def add_calculated_columns(df: pd.DataFrame) -> pd.DataFrame:
+    df = df.copy()
+
+    # Calculate total transaction value
+    df["TotalPrice"] = (
+        df["Quantity"] * df["UnitPrice"]
+    ).round(2)
+
+    # Convert InvoiceDate to datetime
+    df["InvoiceDate"] = pd.to_datetime(df["InvoiceDate"])
+
+    # Extract date information
+    df["Year"] = df["InvoiceDate"].dt.year
+    df["Month"] = df["InvoiceDate"].dt.month
+    df["Day"] = df["InvoiceDate"].dt.day
+    df["DayOfWeek"] = df["InvoiceDate"].dt.day_name()
+    df["Hour"] = df["InvoiceDate"].dt.hour
+
+    # Identify weekend transactions
+    df["IsWeekend"] = df["InvoiceDate"].dt.dayofweek >= 5
+
+    print("Calculated columns added successfully")
+
+    return df
+
 
